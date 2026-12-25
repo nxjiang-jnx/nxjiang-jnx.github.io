@@ -17,6 +17,37 @@
 
 <style>
   .hidden { display: none; }
+  #wechat-open {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: #1772d0;
+    font: inherit;
+    cursor: pointer;
+  }
+  #wechat-open:hover, #wechat-open:focus { color: #f09228; }
+  #wechat-dialog {
+    box-sizing: border-box;
+    width: min(360px, 92vw);
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 12px 40px #0003;
+  }
+  #wechat-dialog::backdrop { background: #0006; }
+  #wechat-title { margin: 0; font-size: 20px; }
+  #wechat-note { margin: 16px 0 20px; line-height: 1.6; }
+  #wechat-qr { width: 100%; max-height: 60vh; object-fit: contain; margin: 12px 0; }
+  #wechat-dialog button {
+    padding: 9px 24px;
+    border: 0;
+    border-radius: 6px;
+    background: #1267bc;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
 </style>
 <script>
   function showPubs(id) {
@@ -68,7 +99,7 @@
                   <a href="mailto:nanxianguniversity@gmail.com">Email</a> &nbsp;/&nbsp;
                   <a href="https://scholar.google.com/citations?user=Wfsiqr4AAAAJ&hl=en">Google Scholar</a> &nbsp;/&nbsp;
                   <a href="data\nanxiang_jiang_CV.pdf">CV</a> &nbsp;/&nbsp;
-                  <a href="images/personal/wechat.jpg">WeChat</a> &nbsp;/&nbsp;
+                  <button type="button" id="wechat-open" aria-haspopup="dialog">WeChat</button> &nbsp;/&nbsp;
                   <!-- <a href="https://scholar.google.com/citations?hl=en&user=jktWnL8AAAAJ">Scholar</a> &nbsp;/&nbsp;
                   <a href="https://twitter.com/jon_barron">Twitter</a> &nbsp;/&nbsp; -->
                   <a href="https://github.com/nxjiang-jnx/">Github</a>
@@ -768,5 +799,35 @@
         </td>
       </tr>
     </table>
+    <dialog id="wechat-dialog" aria-labelledby="wechat-title" aria-describedby="wechat-note">
+      <h2 id="wechat-title">WeChat</h2>
+      <p id="wechat-note">Please include your full name and a brief reason for reaching out in your WeChat friend request. Thank you!</p>
+      <img id="wechat-qr" alt="Nanxiang Jiang’s WeChat QR code" hidden>
+      <button type="button" id="wechat-action">OK</button>
+    </dialog>
+    <script>
+      const wechatDialog = document.getElementById('wechat-dialog');
+      const wechatNote = document.getElementById('wechat-note');
+      const wechatQR = document.getElementById('wechat-qr');
+      const wechatAction = document.getElementById('wechat-action');
+
+      document.getElementById('wechat-open').addEventListener('click', () => {
+        wechatNote.hidden = false;
+        wechatQR.hidden = true;
+        wechatAction.textContent = 'OK';
+        wechatDialog.showModal();
+      });
+
+      wechatAction.addEventListener('click', () => {
+        if (!wechatQR.hidden) {
+          wechatDialog.close();
+          return;
+        }
+        wechatNote.hidden = true;
+        wechatQR.src = 'images/personal/wechat.jpg';
+        wechatQR.hidden = false;
+        wechatAction.textContent = 'Close';
+      });
+    </script>
   </body>
 </html>
